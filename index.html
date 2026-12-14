@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saathi — Community Help</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Saathi home">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span>saathi</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span>Home</span></button>
+          <button class="nav-item" data-view="discussions"><span class="nav-icon">◫</span><span>Discussions</span></button>
+          <button class="nav-item" data-view="saved"><span class="nav-icon">☆</span><span>Saved</span></button>
+        </nav>
+
+        <div class="sidebar-section">
+          <p class="sidebar-label">COMMUNITIES</p>
+          <button class="community active"><span class="community-dot health">+</span><span>Health & Wellness</span></button>
+          <button class="community"><span class="community-dot career">⌁</span><span>Career</span></button>
+          <button class="community"><span class="community-dot study">◈</span><span>Study</span></button>
+          <button class="community"><span class="community-dot family">♥</span><span>Family</span></button>
+        </div>
+
+        <div class="sidebar-profile">
+          <div class="avatar avatar-me">AK</div>
+          <div>
+            <strong>Anita Kapoor</strong>
+            <small>@anitak</small>
+          </div>
+          <button class="icon-button" aria-label="More profile options">•••</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand">saathi</div>
+          <label class="search-box">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Search questions, topics..." />
+          </label>
+          <div class="top-actions">
+            <button class="icon-button notification" aria-label="Notifications">♢<span class="notification-dot"></span></button>
+            <button class="ask-button" id="openPostModal">+ Ask a problem</button>
+          </div>
+        </header>
+
+        <section class="feed">
+          <div class="feed-heading">
+            <div>
+              <p class="eyebrow">COMMUNITY</p>
+              <h1>Health & Wellness</h1>
+            </div>
+            <button class="join-button">Joined</button>
+          </div>
+
+          <div class="composer" id="composer">
+            <div class="avatar avatar-me">AK</div>
+            <button class="composer-placeholder" id="composerButton">What problem can we help you with?</button>
+            <button class="composer-add" aria-label="Add details">+</button>
+          </div>
+
+          <div class="feed-tabs" role="tablist">
+            <button class="feed-tab active" data-sort="popular">Popular</button>
+            <button class="feed-tab" data-sort="recent">Recent</button>
+            <button class="feed-tab" data-sort="unanswered">Unanswered</button>
+          </div>
+
+          <div id="postsContainer" class="posts"></div>
+        </section>
+      </main>
+
+      <aside class="rightbar">
+        <section class="right-card">
+          <div class="card-heading">
+            <h2>Active helpers</h2>
+            <button>View all</button>
+          </div>
+          <div class="helper"><div class="avatar helper-a">RS</div><div><strong>Riya Sharma</strong><small>Community Mentor</small></div><span class="status"></span></div>
+          <div class="helper"><div class="avatar helper-b">AM</div><div><strong>Arjun Mehta</strong><small>Fitness Coach</small></div><span class="status"></span></div>
+          <div class="helper"><div class="avatar helper-c">PN</div><div><strong>Priya Nair</strong><small>Nutrition Expert</small></div></div>
+          <div class="helper"><div class="avatar helper-d">VK</div><div><strong>Vikram K.</strong><small>Wellness Guide</small></div></div>
+        </section>
+
+        <section class="right-card about-card">
+          <h2>About this community</h2>
+          <p>A safe space to ask questions, share experiences and support one another.</p>
+          <div class="community-stats">
+            <div><strong>24.8K</strong><span>Members</span></div>
+            <div><strong>1.2K</strong><span>Posts</span></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <div class="modal-backdrop" id="postModal" aria-hidden="true">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="postModalTitle">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">NEW DISCUSSION</p>
+            <h2 id="postModalTitle">Ask your problem</h2>
+          </div>
+          <button class="icon-button" id="closePostModal" aria-label="Close">×</button>
+        </div>
+        <form id="postForm">
+          <label>Problem title
+            <input id="postTitle" maxlength="100" required placeholder="Short, clear title" />
+          </label>
+          <label>Details
+            <textarea id="postBody" rows="5" required placeholder="Explain what you are going through..."></textarea>
+          </label>
+          <label>Topic
+            <select id="postTopic">
+              <option>Health</option>
+              <option>Career</option>
+              <option>Study</option>
+              <option>Family</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <div class="modal-actions">
+            <button type="button" class="cancel-button" id="cancelPost">Cancel</button>
+            <button type="submit" class="publish-button">Publish problem</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
