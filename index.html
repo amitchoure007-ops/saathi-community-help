@@ -20,9 +20,18 @@
 
         <nav class="main-nav" aria-label="Main navigation">
           <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span>Home</span></button>
+            <button class="nav-item" data-view="marketplace"><span class="nav-icon">▦</span><span>Marketplace</span></button>
+            <button class="nav-item" data-view="jobs"><span class="nav-icon">▤</span><span>Jobs</span></button>
+            <button class="nav-item" data-view="property"><span class="nav-icon">⌂</span><span>Property</span></button>
+            <button class="nav-item" data-view="contractors"><span class="nav-icon">⚒</span><span>Contractors</span></button>
+            <button class="nav-item" data-view="services"><span class="nav-icon">◎</span><span>Services</span></button>
+            <button class="nav-item" data-view="career"><span class="nav-icon">🎓</span><span>Career & Education</span></button>
           <button class="nav-item" data-view="explore"><span class="nav-icon">⌕</span><span>Explore</span></button>
           <button class="nav-item" data-view="ai"><span class="nav-icon">✦</span><span>Saathi AI</span></button>
           <button class="nav-item" data-view="saved"><span class="nav-icon">♡</span><span>Saved</span></button>
+          <button class="nav-item" data-view="messages"><span class="nav-icon">◌</span><span>Messages</span></button>
+          <button class="nav-item" data-view="notifications"><span class="nav-icon">♢</span><span>Notifications</span></button>
+          <button class="nav-item" data-view="admin"><span class="nav-icon">⚙</span><span>Admin</span></button>
           <button class="nav-item" data-view="profile"><span class="nav-icon">◉</span><span>My Profile</span></button>
         </nav>
 
@@ -54,6 +63,7 @@
           <div class="top-actions">
             <button class="icon-button theme-button" id="themeButton" aria-label="Change theme" title="Change theme">◐</button>
             <button class="icon-button notification" aria-label="Notifications">♢<span class="notification-dot"></span></button>
+            <button class="login-button" id="openAuthModal">Sign in</button>
             <button class="ask-button" id="openPostModal">Create Post</button>
           </div>
         </header>
@@ -92,6 +102,7 @@
         <section class="view-panel" id="exploreView" hidden></section>
         <section class="view-panel" id="aiView" hidden></section>
         <section class="view-panel" id="profileView" hidden></section>
+        <section class="view-panel" id="featureView" hidden></section>
       </main>
 
       <aside class="rightbar">
@@ -129,6 +140,56 @@
           <div>
             <p class="eyebrow">NEW POST</p>
             <h2 id="postModalTitle">Share with the community</h2>
+          </div>
+
+          <div class="modal-backdrop" id="authModal" aria-hidden="true">
+            <section class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+              <div class="modal-header">
+                <div><p class="eyebrow">SAATHI ACCOUNT</p><h2 id="authTitle">Sign in with mobile number</h2></div>
+                <button class="icon-button" id="closeAuthModal" aria-label="Close">×</button>
+              </div>
+              <form id="authForm">
+                <label>Mobile number
+                  <input id="authPhone" type="tel" required placeholder="+91XXXXXXXXXX" />
+                </label>
+                <label id="otpLabel" hidden>OTP
+                  <input id="authOtp" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP" />
+                </label>
+                <label>Full name <span class="optional">(new account)</span>
+                  <input id="authName" maxlength="80" placeholder="Your name" />
+                </label>
+                <button type="submit" class="publish-button" id="authSubmit">Send OTP</button>
+                <p id="authStatus" class="auth-status"></p>
+              </form>
+            </section>
+          </div>
+
+          <div class="modal-backdrop" id="listingModal" aria-hidden="true">
+            <section class="modal" role="dialog" aria-modal="true" aria-labelledby="listingTitle">
+              <div class="modal-header">
+                <div><p class="eyebrow">NEW LISTING</p><h2 id="listingTitle">Create a listing</h2></div>
+                <button class="icon-button" id="closeListingModal" aria-label="Close">×</button>
+              </div>
+              <form id="listingForm">
+                <label>Category
+                  <select id="listingCategory" required>
+                    <option value="marketplace">Buy & Sell</option>
+                    <option value="jobs">Job</option>
+                    <option value="property">Property</option>
+                    <option value="contractors">Construction</option>
+                    <option value="services">Services</option>
+                    <option value="career">Course / Career</option>
+                  </select>
+                </label>
+                <label>Title <input id="listingTitleInput" maxlength="100" required /></label>
+                <label>Description <textarea id="listingDescription" rows="4" required></textarea></label>
+                <label>Price / Budget <input id="listingPrice" maxlength="40" placeholder="₹ or salary range" /></label>
+                <label>Location <input id="listingLocation" maxlength="100" required placeholder="City / Area" /></label>
+                <label>Photo URL <input id="listingImage" type="url" placeholder="https://..." /></label>
+                <label>Contact number <input id="listingPhone" type="tel" required /></label>
+                <button type="submit" class="publish-button">Publish listing</button>
+              </form>
+            </section>
           </div>
           <button class="icon-button" id="closePostModal" aria-label="Close">×</button>
         </div>
@@ -185,6 +246,7 @@
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="app.js"></script>
   </body>
 </html>
