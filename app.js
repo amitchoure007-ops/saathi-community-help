@@ -354,10 +354,12 @@ function switchView(view) {
   const exploreView = document.getElementById("exploreView");
   const aiView = document.getElementById("aiView");
   const profileView = document.getElementById("profileView");
+  const featureView = document.getElementById("featureView");
   feedView.hidden = !["home", "saved"].includes(view);
   exploreView.hidden = view !== "explore";
   aiView.hidden = view !== "ai";
   profileView.hidden = view !== "profile";
+  featureView.hidden = !["marketplace", "jobs", "property", "contractors", "services", "career", "messages", "notifications", "admin"].includes(view);
 
   if (view === "home" || view === "saved") {
     const info = communityInfo[currentTopic];
@@ -375,6 +377,7 @@ function switchView(view) {
   if (view === "explore") renderExplore();
   if (view === "ai") renderAI();
   if (view === "profile") renderProfile();
+  if (["marketplace", "jobs", "property", "contractors", "services", "career", "messages", "notifications", "admin"].includes(view)) renderFeatureView(view);
 }
 
 function renderExplore() {
@@ -488,8 +491,253 @@ function renderProfile() {
   document.getElementById("editProfile").addEventListener("click", () => showToast("Profile editor coming soon"));
 }
 
+const featureMeta = {
+  marketplace: ["Marketplace", "Buy and sell products nearby", "Buy & Sell"],
+  jobs: ["Jobs & Recruitment", "Find work or hire talent", "Post Job"],
+  property: ["Property", "Buy, sell or rent properties", "Post Property"],
+  contractors: ["Construction & Contractors", "Find or offer construction work", "Post Project"],
+  services: ["Services", "Offer or find local services", "Offer Service"],
+  career: ["Career & Education", "Courses, guidance and opportunities", "Add Opportunity"],
+  messages: ["Messages", "Chat directly with people", "New Message"],
+  notifications: ["Notifications", "Your latest activity", ""],
+  admin: ["Admin Dashboard", "Manage users, posts, listings and reports", ""],
+};
+
+const defaultListings = [
+  { id: 1, category: "marketplace", title: "Honda Activa 6G", description: "Well-maintained, single owner, 2022 model.", price: "₹62,000", location: "Indore", phone: "+91 90000 00001", image: "", seller: "Riya Sharma", status: "active" },
+  { id: 2, category: "jobs", title: "Junior Sales Executive", description: "Field sales role with training and incentive-based growth.", price: "₹18,000-25,000/month", location: "Bhopal", phone: "+91 90000 00002", image: "", seller: "Career Roots HR", status: "active" },
+  { id: 3, category: "property", title: "2 BHK Apartment", description: "Family apartment with parking and 24-hour water.", price: "₹14,500/month", location: "Pune", phone: "+91 90000 00003", image: "", seller: "Vikram Kumar", status: "active" },
+  { id: 4, category: "contractors", title: "House Renovation Work", description: "Need a verified contractor for a 2-floor renovation.", price: "Budget ₹8 lakh", location: "Jaipur", phone: "+91 90000 00004", image: "", seller: "Anita Kapoor", status: "active" },
+  { id: 5, category: "services", title: "Home Tutoring", description: "Mathematics and science tutoring for classes 8-12.", price: "₹300/hour", location: "Indore", phone: "+91 90000 00005", image: "", seller: "Arjun Mehta", status: "active" },
+  { id: 6, category: "career", title: "Digital Marketing Course", description: "Beginner-friendly course with projects and placement guidance.", price: "₹4,999", location: "Online", phone: "+91 90000 00006", image: "", seller: "Saathi Academy", status: "active" },
+];
+
+let listings = readStorage("saathiListings", defaultListings);
+let supabaseClient = null;
+let otpSent = false;
+
+function getSupabaseConfig() {
+  return readStorage("saathiSupabase", { url: "", anonKey: "" });
+}
+
+function initSupabase() {
+  const config = getSupabaseConfig();
+  if (!config.url || !config.anonKey || !window.supabase) return null;
+  try {
+    supabaseClient = window.supabase.createClient(config.url, config.anonKey);
+    return supabaseClient;
+  } catch (error) {
+    console.error("Supabase configuration error", error);
+    return null;
+  }
+}
+
+initSupabase();
+
+function renderFeatureView(view) {
+  const featureView = document.getElementById("featureView");
+  const meta = featureMeta[view];
+  if (!meta) return;
+
+  if (view === "messages") {
+    featureView.innerHTML = `
+      <div class="panel-heading"><p class="eyebrow">DIRECT CHAT</p><h1>${meta[0]}</h1></div>
+      <div class="messages-layout">
+        <aside class="conversation-list"><strong>Conversations</strong>${people.map((person) => `<button class="conversation" data-chat="${escapeHtml(person.name)}"><span class="avatar ${escapeHtml(person.className)}">${escapeHtml(person.initials)}</span><span><strong>${escapeHtml(person.name)}</strong><small>Tap to chat</small></span></button>`).join("")}</aside>
+        <div class="chat-panel"><div id="chatMessages" class="chat-messages"><div class="empty-state"><strong>Select a conversation</strong></div></div><form id="directChatForm" class="direct-chat-form"><input id="directChatInput" required placeholder="Write a message..." /><button type="submit">Send</button></form></div>
+      </div>`;
+    let activeChat = "";
+    featureView.querySelectorAll("[data-chat]").forEach((button) => {
+      button.addEventListener("click", () => {
+        activeChat = button.dataset.chat;
+        document.getElementById("chatMessages").innerHTML = `<div class="chat-person">${escapeHtml(activeChat)}</div><p class="incoming-message">Hello! How can I help you?</p>`;
+      });
+    });
+    document.getElementById("directChatForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!activeChat) return showToast("Select a person first");
+      const input = document.getElementById("directChatInput");
+      const message = input.value.trim();
+      if (!message) return;
+      document.getElementById("chatMessages").insertAdjacentHTML("beforeend", `<p class="outgoing-message">${escapeHtml(message)}</p>`);
+      input.value = "";
+    });
+    return;
+  }
+
+  if (view === "notifications") {
+    const notifications = [
+      ["♡", "Priya liked your post", "2 minutes ago"],
+      ["◉", "Arjun started following you", "18 minutes ago"],
+      ["◯", "Riya commented on your post", "1 hour ago"],
+      ["▦", "Someone contacted you about your listing", "Yesterday"],
+    ];
+    featureView.innerHTML = `<div class="panel-heading"><p class="eyebrow">ACTIVITY</p><h1>${meta[0]}</h1></div><div class="notification-list">${notifications.map((item) => `<button class="notification-row"><span>${item[0]}</span><div><strong>${escapeHtml(item[1])}</strong><small>${escapeHtml(item[2])}</small></div></button>`).join("")}</div>`;
+    return;
+  }
+
+  if (view === "admin") {
+    const config = getSupabaseConfig();
+    featureView.innerHTML = `
+      <div class="panel-heading"><p class="eyebrow">CONTROL CENTER</p><h1>${meta[0]}</h1></div>
+      <div class="admin-stats"><div><strong>${posts.length}</strong><span>Posts</span></div><div><strong>${listings.length}</strong><span>Listings</span></div><div><strong>${people.length}</strong><span>People</span></div><div><strong>${listings.filter((item) => item.status === "reported").length}</strong><span>Reports</span></div></div>
+      <div class="admin-grid">
+        <section class="admin-card"><h2>Supabase configuration</h2><form id="supabaseForm"><label>Project URL<input id="supabaseUrl" type="url" value="${escapeHtml(config.url)}" placeholder="https://project.supabase.co" /></label><label>Anon public key<input id="supabaseKey" value="${escapeHtml(config.anonKey)}" placeholder="Public anon key" /></label><button type="submit" class="publish-button">Connect</button></form></section>
+        <section class="admin-card"><h2>Manage listings</h2><div class="admin-list">${listings.map((item) => `<div><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.category)} · ${escapeHtml(item.status)}</span><button data-delete-listing="${item.id}">Delete</button></div>`).join("")}</div></section>
+      </div>`;
+    document.getElementById("supabaseForm").addEventListener("submit", (event) => {
+      event.preventEvent?.();
+      event.preventDefault();
+      const url = document.getElementById("supabaseUrl").value.trim().replace(/\/$/, "");
+      const anonKey = document.getElementById("supabaseKey").value.trim();
+      localStorage.setItem("saathiSupabase", JSON.stringify({ url, anonKey }));
+      initSupabase();
+      showToast(supabaseClient ? "Supabase connected" : "Check project URL and key");
+    });
+    featureView.querySelectorAll("[data-delete-listing]").forEach((button) => {
+      button.addEventListener("click", () => {
+        listings = listings.filter((item) => item.id !== Number(button.dataset.deleteListing));
+        localStorage.setItem("saathiListings", JSON.stringify(listings));
+        renderFeatureView("admin");
+      });
+    });
+    return;
+  }
+
+  const filtered = listings.filter((item) => item.category === view);
+  featureView.innerHTML = `
+    <div class="feature-heading"><div><p class="eyebrow">DISCOVER</p><h1>${meta[0]}</h1><p>${meta[1]}</p></div><button class="ask-button feature-create" data-create-listing="${view}">${meta[2]}</button></div>
+    <div class="filter-row"><label class="search-box"><span>⌕</span><input id="listingSearch" type="search" placeholder="Search ${meta[0]}..." /></label><select id="listingSort"><option value="recent">Recent</option><option value="price">Price</option></select></div>
+    <div class="listing-grid">${filtered.length ? filtered.map((item) => `
+      <article class="listing-card">
+        ${item.image ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" />` : `<div class="listing-placeholder">${escapeHtml(item.category[0].toUpperCase())}</div>`}
+        <div class="listing-copy"><span class="topic-pill">${escapeHtml(item.category)}</span><h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(item.description)}</p><strong class="listing-price">${escapeHtml(item.price || "Price on request")}</strong><small>⌖ ${escapeHtml(item.location)}</small><div class="listing-actions"><a href="tel:${escapeHtml(item.phone)}">Call</a><button data-chat-seller="${escapeHtml(item.seller)}">Message</button></div></div>
+      </article>`).join("") : `<div class="empty-state"><strong>No listings yet</strong><p>Create the first one.</p></div>`}</div>`;
+  featureView.querySelector("[data-create-listing]").addEventListener("click", () => {
+    document.getElementById("listingCategory").value = view;
+    openModal(document.getElementById("listingModal"));
+  });
+  featureView.querySelectorAll("[data-chat-seller]").forEach((button) => {
+    button.addEventListener("click", () => switchView("messages"));
+  });
+  const listingSearch = document.getElementById("listingSearch");
+  listingSearch.addEventListener("input", () => {
+    const query = listingSearch.value.toLowerCase();
+    featureView.querySelectorAll(".listing-card").forEach((card) => {
+      card.hidden = !card.textContent.toLowerCase().includes(query);
+    });
+  });
+}
+
 document.getElementById("openAiAssistant").addEventListener("click", () => switchView("ai"));
 document.getElementById("viewPeople").addEventListener("click", () => switchView("explore"));
+
+const storyCreate = document.getElementById("storyCreate");
+if (storyCreate) {
+  storyCreate.addEventListener("click", () => {
+    const imageUrl = window.prompt("Add a story photo or video URL:");
+    if (!imageUrl) return;
+    const stories = readStorage("saathiStories", []);
+    stories.unshift({ id: Date.now(), name: "Anita Kapoor", initials: "AK", imageUrl });
+    localStorage.setItem("saathiStories", JSON.stringify(stories));
+    showToast("Story published");
+  });
+}
+
+const authModal = document.getElementById("authModal");
+document.getElementById("openAuthModal").addEventListener("click", () => openModal(authModal));
+document.getElementById("closeAuthModal").addEventListener("click", () => closeModal(authModal));
+authModal.addEventListener("click", (event) => {
+  if (event.target === authModal) closeModal(authModal);
+});
+
+document.getElementById("authForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  initSupabase();
+  const phone = document.getElementById("authPhone").value.trim();
+  const name = document.getElementById("authName").value.trim();
+  const otp = document.getElementById("authOtp").value.trim();
+  const status = document.getElementById("authStatus");
+
+  if (!otpSent) {
+    if (!phone) return;
+    if (!supabaseClient) {
+      status.textContent = "Supabase is not configured yet. Open Admin and connect a project.";
+      switchView("admin");
+      closeModal(authModal);
+      return;
+    }
+    const { error } = await supabaseClient.auth.signInWithOtp({ phone });
+    if (error) {
+      status.textContent = error.message;
+      return;
+    }
+    otpSent = true;
+    document.getElementById("otpLabel").hidden = false;
+    document.getElementById("authSubmit").textContent = "Verify OTP";
+    status.textContent = "OTP sent to your mobile number.";
+    return;
+  }
+
+  const { data, error } = await supabaseClient.auth.verifyOtp({ phone, token: otp, type: "sms" });
+  if (error) {
+    status.textContent = error.message;
+    return;
+  }
+  if (name && data.user) {
+    await supabaseClient.from("profiles").upsert({ id: data.user.id, full_name: name, phone });
+  }
+  document.getElementById("openAuthModal").textContent = "Account";
+  status.textContent = "Signed in successfully.";
+  otpSent = false;
+  closeModal(authModal);
+  showToast("Welcome to Saathi");
+});
+
+const listingModal = document.getElementById("listingModal");
+document.getElementById("closeListingModal").addEventListener("click", () => closeModal(listingModal));
+listingModal.addEventListener("click", (event) => {
+  if (event.target === listingModal) closeModal(listingModal);
+});
+
+document.getElementById("listingForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const listing = {
+    id: Date.now(),
+    category: document.getElementById("listingCategory").value,
+    title: document.getElementById("listingTitleInput").value.trim(),
+    description: document.getElementById("listingDescription").value.trim(),
+    price: document.getElementById("listingPrice").value.trim(),
+    location: document.getElementById("listingLocation").value.trim(),
+    image: document.getElementById("listingImage").value.trim(),
+    phone: document.getElementById("listingPhone").value.trim(),
+    seller: "Anita Kapoor",
+    status: "active",
+  };
+  if (!listing.title || !listing.description || !listing.location || !listing.phone) return;
+
+  listings.unshift(listing);
+  localStorage.setItem("saathiListings", JSON.stringify(listings));
+  initSupabase();
+  if (supabaseClient) {
+    const { data: { user } } = await supabaseClient.auth.getUser();
+    await supabaseClient.from("listings").insert({
+      owner_id: user?.id ?? null,
+      category: listing.category,
+      title: listing.title,
+      description: listing.description,
+      price: listing.price,
+      location: listing.location,
+      image_url: listing.image,
+      contact_phone: listing.phone,
+      status: "active",
+    });
+  }
+  document.getElementById("listingForm").reset();
+  closeModal(listingModal);
+  switchView(listing.category);
+  showToast("Listing published");
+});
 
 document.getElementById("themeButton").addEventListener("click", (event) => {
   event.stopPropagation();
