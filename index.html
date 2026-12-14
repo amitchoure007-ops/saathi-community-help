@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Saathi — Community Help</title>
+    <meta name="theme-color" content="#137a63" />
+    <title>Saathi — Career Roots Solution</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -12,91 +13,111 @@
   <body>
     <div class="app-shell">
       <aside class="sidebar">
-        <a class="brand" href="#" aria-label="Saathi home">
+        <a class="brand" href="#" aria-label="Saathi Career Roots Solution home">
           <span class="brand-mark"><span></span><span></span><span></span></span>
-          <span>saathi</span>
+          <span class="brand-copy"><strong>Saathi</strong><small>Career Roots Solution</small></span>
         </a>
 
         <nav class="main-nav" aria-label="Main navigation">
           <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span>Home</span></button>
-          <button class="nav-item" data-view="discussions"><span class="nav-icon">◫</span><span>Discussions</span></button>
-          <button class="nav-item" data-view="saved"><span class="nav-icon">☆</span><span>Saved</span></button>
+          <button class="nav-item" data-view="explore"><span class="nav-icon">⌕</span><span>Explore</span></button>
+          <button class="nav-item" data-view="ai"><span class="nav-icon">✦</span><span>Saathi AI</span></button>
+          <button class="nav-item" data-view="saved"><span class="nav-icon">♡</span><span>Saved</span></button>
+          <button class="nav-item" data-view="profile"><span class="nav-icon">◉</span><span>My Profile</span></button>
         </nav>
 
         <div class="sidebar-section">
           <p class="sidebar-label">COMMUNITIES</p>
-          <button class="community active"><span class="community-dot health">+</span><span>Health & Wellness</span></button>
-          <button class="community"><span class="community-dot career">⌁</span><span>Career</span></button>
-          <button class="community"><span class="community-dot study">◈</span><span>Study</span></button>
-          <button class="community"><span class="community-dot family">♥</span><span>Family</span></button>
+          <button class="community active" data-topic="Career"><span class="community-dot career">⌁</span><span>Career & Skills</span></button>
+          <button class="community" data-topic="Study"><span class="community-dot study">◈</span><span>Study</span></button>
+          <button class="community" data-topic="Health"><span class="community-dot health">+</span><span>Health & Wellness</span></button>
+          <button class="community" data-topic="Family"><span class="community-dot family">♥</span><span>Family</span></button>
         </div>
 
-        <div class="sidebar-profile">
+        <button class="sidebar-profile" id="openProfile">
           <div class="avatar avatar-me">AK</div>
           <div>
             <strong>Anita Kapoor</strong>
             <small>@anitak</small>
           </div>
-          <button class="icon-button" aria-label="More profile options">•••</button>
-        </div>
+          <span class="profile-arrow">›</span>
+        </button>
       </aside>
 
       <main class="main-content">
         <header class="topbar">
-          <div class="mobile-brand">saathi</div>
+          <div class="mobile-brand">Saathi</div>
           <label class="search-box">
             <span>⌕</span>
-            <input id="searchInput" type="search" placeholder="Search questions, topics..." />
+            <input id="searchInput" type="search" placeholder="People, posts, or topics..." />
           </label>
           <div class="top-actions">
+            <button class="icon-button theme-button" id="themeButton" aria-label="Change theme" title="Change theme">◐</button>
             <button class="icon-button notification" aria-label="Notifications">♢<span class="notification-dot"></span></button>
-            <button class="ask-button" id="openPostModal">+ Ask a problem</button>
+            <button class="ask-button" id="openPostModal">Create Post</button>
           </div>
         </header>
 
-        <section class="feed">
+        <section class="feed" id="feedView">
           <div class="feed-heading">
             <div>
-              <p class="eyebrow">COMMUNITY</p>
-              <h1>Health & Wellness</h1>
+              <p class="eyebrow" id="feedEyebrow">COMMUNITY FEED</p>
+              <h1 id="feedTitle">Career & Skills</h1>
             </div>
-            <button class="join-button">Joined</button>
+            <button class="join-button" id="joinButton">Joined</button>
+          </div>
+
+          <div class="stories" id="stories">
+            <button class="story story-me" id="storyCreate">
+              <span class="story-avatar avatar avatar-me">AK<small>+</small></span>
+              <span>Your story</span>
+            </button>
           </div>
 
           <div class="composer" id="composer">
             <div class="avatar avatar-me">AK</div>
-            <button class="composer-placeholder" id="composerButton">What problem can we help you with?</button>
-            <button class="composer-add" aria-label="Add details">+</button>
+            <button class="composer-placeholder" id="composerButton">Share an update or ask the community...</button>
+            <button class="composer-add" id="composerImage" aria-label="Add image">＋</button>
           </div>
 
           <div class="feed-tabs" role="tablist">
             <button class="feed-tab active" data-sort="popular">Popular</button>
             <button class="feed-tab" data-sort="recent">Recent</button>
-            <button class="feed-tab" data-sort="unanswered">Unanswered</button>
+            <button class="feed-tab" data-sort="unanswered">Questions</button>
           </div>
 
           <div id="postsContainer" class="posts"></div>
         </section>
+
+        <section class="view-panel" id="exploreView" hidden></section>
+        <section class="view-panel" id="aiView" hidden></section>
+        <section class="view-panel" id="profileView" hidden></section>
       </main>
 
       <aside class="rightbar">
         <section class="right-card">
           <div class="card-heading">
-            <h2>Active helpers</h2>
-            <button>View all</button>
+            <h2>Suggested for you</h2>
+            <button id="viewPeople">View all</button>
           </div>
-          <div class="helper"><div class="avatar helper-a">RS</div><div><strong>Riya Sharma</strong><small>Community Mentor</small></div><span class="status"></span></div>
-          <div class="helper"><div class="avatar helper-b">AM</div><div><strong>Arjun Mehta</strong><small>Fitness Coach</small></div><span class="status"></span></div>
-          <div class="helper"><div class="avatar helper-c">PN</div><div><strong>Priya Nair</strong><small>Nutrition Expert</small></div></div>
-          <div class="helper"><div class="avatar helper-d">VK</div><div><strong>Vikram K.</strong><small>Wellness Guide</small></div></div>
+          <div id="suggestedPeople"></div>
+        </section>
+
+        <section class="right-card ai-card">
+          <div class="ai-card-icon">✦</div>
+          <div>
+            <h2>Ask Saathi AI</h2>
+            <p>Study, career, health, or life guidance—get a friendly starting point.</p>
+            <button id="openAiAssistant">Start a chat</button>
+          </div>
         </section>
 
         <section class="right-card about-card">
-          <h2>About this community</h2>
-          <p>A safe space to ask questions, share experiences and support one another.</p>
+          <h2 id="aboutTitle">About Career & Skills</h2>
+          <p id="aboutText">Learn, grow, and build a meaningful career with practical support.</p>
           <div class="community-stats">
-            <div><strong>24.8K</strong><span>Members</span></div>
-            <div><strong>1.2K</strong><span>Posts</span></div>
+            <div><strong id="memberCount">24.8K</strong><span>Members</span></div>
+            <div><strong id="postCount">1.2K</strong><span>Posts</span></div>
           </div>
         </section>
       </aside>
@@ -106,35 +127,64 @@
       <section class="modal" role="dialog" aria-modal="true" aria-labelledby="postModalTitle">
         <div class="modal-header">
           <div>
-            <p class="eyebrow">NEW DISCUSSION</p>
-            <h2 id="postModalTitle">Ask your problem</h2>
+            <p class="eyebrow">NEW POST</p>
+            <h2 id="postModalTitle">Share with the community</h2>
           </div>
           <button class="icon-button" id="closePostModal" aria-label="Close">×</button>
         </div>
         <form id="postForm">
-          <label>Problem title
-            <input id="postTitle" maxlength="100" required placeholder="Short, clear title" />
+          <label>Post title
+            <input id="postTitle" maxlength="100" required placeholder="What is the update or question?" />
           </label>
           <label>Details
-            <textarea id="postBody" rows="5" required placeholder="Explain what you are going through..."></textarea>
+            <textarea id="postBody" rows="5" required placeholder="Share details, experience, or ask a question..."></textarea>
           </label>
           <label>Topic
             <select id="postTopic">
-              <option>Health</option>
               <option>Career</option>
               <option>Study</option>
+              <option>Health</option>
               <option>Family</option>
               <option>Other</option>
             </select>
           </label>
+          <label>Photo URL <span class="optional">(optional)</span>
+            <input id="postImage" type="url" placeholder="https://example.com/photo.jpg" />
+          </label>
           <div class="modal-actions">
             <button type="button" class="cancel-button" id="cancelPost">Cancel</button>
-            <button type="submit" class="publish-button">Publish problem</button>
+            <button type="submit" class="publish-button">Publish</button>
           </div>
         </form>
       </section>
     </div>
 
+    <div class="modal-backdrop" id="commentsModal" aria-hidden="true">
+      <section class="modal comments-modal" role="dialog" aria-modal="true" aria-labelledby="commentsTitle">
+        <div class="modal-header">
+          <div><p class="eyebrow">DISCUSSION</p><h2 id="commentsTitle">Comments</h2></div>
+          <button class="icon-button" id="closeCommentsModal" aria-label="Close">×</button>
+        </div>
+        <div id="commentsList" class="comments-list"></div>
+        <form id="commentForm" class="comment-form">
+          <div class="avatar avatar-me">AK</div>
+          <input id="commentInput" required maxlength="300" placeholder="Write a supportive comment..." />
+          <button type="submit" aria-label="Send comment">➤</button>
+        </form>
+      </section>
+    </div>
+
+    <div class="theme-menu" id="themeMenu" aria-hidden="true">
+      <strong>Choose theme</strong>
+      <div class="theme-options">
+        <button data-theme="default"><span class="theme-swatch swatch-default"></span>Roots</button>
+        <button data-theme="ocean"><span class="theme-swatch swatch-ocean"></span>Ocean</button>
+        <button data-theme="sunset"><span class="theme-swatch swatch-sunset"></span>Sunset</button>
+        <button data-theme="dark"><span class="theme-swatch swatch-dark"></span>Night</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="app.js"></script>
   </body>
 </html>
