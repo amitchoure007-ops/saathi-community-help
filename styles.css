@@ -170,6 +170,7 @@ button { cursor: pointer; }
   font-weight: 700;
   color: #fff;
   flex: 0 0 auto;
+  object-fit: cover;
 }
 .avatar-me { background: #c77d5d; }
 .avatar-a { background: #78928a; } .avatar-b { background: #4d7e91; }
@@ -542,6 +543,33 @@ button { cursor: pointer; }
 .admin-list strong { font-size: 11px; }
 .admin-list span { grid-row: 2; color: var(--muted); font-size: 9px; }
 .admin-list button { grid-column: 2; grid-row: 1 / span 2; border: 0; background: transparent; color: var(--danger); font-size: 10px; }
+.empty-note { color: var(--muted); font-size: 11px; line-height: 1.5; }
+.search-result-list { display: grid; gap: 7px; margin-bottom: 20px; }
+.search-result { display: grid; gap: 4px; width: 100%; padding: 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); color: var(--ink); text-align: left; }
+.search-result strong { font-size: 12px; }
+.search-result small, .search-result span { color: var(--muted); font-size: 10px; }
+.search-result span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile-edit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
+.profile-edit-grid .admin-card form { display: grid; gap: 8px; }
+.profile-edit-grid textarea { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--white); color: var(--ink); padding: 8px; }
+.profile-edit-grid input[type="file"], .modal input[type="file"] { height: auto; padding: 8px; }
+.signout-button { margin: 4px 0 24px; }
+.guide-disclaimer { color: var(--muted); font-size: 10px; line-height: 1.5; }
+.setup-card { max-width: 520px; }
+.setup-card form { display: grid; gap: 10px; }
+.setup-card label { display: grid; gap: 6px; font-size: 11px; font-weight: 700; }
+.setup-card input { width: 100%; height: 40px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); color: var(--ink); padding: 0 10px; }
+.setup-notice { padding: 10px; border-radius: 8px; background: var(--green-soft); color: var(--ink); font-size: 11px; }
+.setup-notice p { margin: 5px 0 8px; color: var(--muted); }
+.notification-row.unread { background: var(--green-soft); border-color: var(--green); }
+.conversation.active { background: var(--green-soft); border-radius: 8px; }
+.outgoing-message small, .incoming-message small { display: block; opacity: .7; margin-top: 4px; font-size: 9px; }
+.story-viewer { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 20px; background: rgba(0,0,0,.92); }
+.story-viewer[hidden] { display: none; }
+.story-viewer img, .story-viewer video { max-width: min(460px, 100%); max-height: 85vh; object-fit: contain; border-radius: 10px; }
+.story-viewer button { position: absolute; top: 16px; right: 20px; width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(255,255,255,.16); color: white; font-size: 26px; }
+.mobile-nav { display: none; }
+.toast.error { background: #9c2c3b; color: #fff; }
 
 @media (max-width: 1050px) {
   .app-shell { grid-template-columns: 210px minmax(480px, 1fr); }
@@ -582,4 +610,12 @@ button { cursor: pointer; }
   .conversation .avatar { width: 30px; height: 30px; }
   .admin-stats { grid-template-columns: repeat(2, 1fr); }
   .admin-grid { grid-template-columns: 1fr; }
+  .profile-edit-grid { grid-template-columns: 1fr; }
+  .mobile-nav { position: fixed; inset: auto 0 0; z-index: 30; height: 54px; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid var(--line); background: var(--white); }
+  .mobile-nav button { flex: 1; height: 100%; border: 0; background: transparent; color: var(--muted); font-size: 20px; }
+  .mobile-nav button.active { color: var(--green); background: var(--green-soft); }
+  .mobile-more-menu { position: fixed; right: 8px; bottom: 62px; z-index: 31; display: grid; grid-template-columns: repeat(2, minmax(130px, 1fr)); gap: 4px; max-width: calc(100vw - 16px); padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); box-shadow: 0 8px 24px rgba(0,0,0,.16); }
+  .mobile-more-menu[hidden] { display: none; }
+  .mobile-more-menu button { padding: 10px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--text); text-align: left; }
+  .mobile-more-menu button:hover, .mobile-more-menu button.active { background: var(--green-soft); color: var(--green); }
 }
