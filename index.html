@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,28 +13,26 @@
   <body>
     <div class="app-shell">
       <aside class="sidebar">
-        <a class="brand" href="#" aria-label="Saathi Career Roots Solution home">
+        <a class="brand" href="#" aria-label="Saathi home">
           <span class="brand-mark"><span></span><span></span><span></span></span>
           <span class="brand-copy"><strong>Saathi</strong><small>Career Roots Solution</small></span>
         </a>
-
         <nav class="main-nav" aria-label="Main navigation">
-          <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span>Home</span></button>
-            <button class="nav-item" data-view="marketplace"><span class="nav-icon">▦</span><span>Marketplace</span></button>
-            <button class="nav-item" data-view="jobs"><span class="nav-icon">▤</span><span>Jobs</span></button>
-            <button class="nav-item" data-view="property"><span class="nav-icon">⌂</span><span>Property</span></button>
-            <button class="nav-item" data-view="contractors"><span class="nav-icon">⚒</span><span>Contractors</span></button>
-            <button class="nav-item" data-view="services"><span class="nav-icon">◎</span><span>Services</span></button>
-            <button class="nav-item" data-view="career"><span class="nav-icon">🎓</span><span>Career & Education</span></button>
-          <button class="nav-item" data-view="explore"><span class="nav-icon">⌕</span><span>Explore</span></button>
-          <button class="nav-item" data-view="ai"><span class="nav-icon">✦</span><span>Saathi AI</span></button>
+          <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span>Community</span></button>
+          <button class="nav-item" data-view="marketplace"><span class="nav-icon">▦</span><span>Marketplace</span></button>
+          <button class="nav-item" data-view="jobs"><span class="nav-icon">▤</span><span>Jobs</span></button>
+          <button class="nav-item" data-view="property"><span class="nav-icon">⌂</span><span>Property</span></button>
+          <button class="nav-item" data-view="contractors"><span class="nav-icon">⚒</span><span>Construction</span></button>
+          <button class="nav-item" data-view="services"><span class="nav-icon">◎</span><span>Services</span></button>
+          <button class="nav-item" data-view="career"><span class="nav-icon">✦</span><span>Career & Education</span></button>
+          <button class="nav-item" data-view="explore"><span class="nav-icon">⌕</span><span>Explore people</span></button>
+          <button class="nav-item" data-view="ai"><span class="nav-icon">✧</span><span>Saathi Guide</span></button>
           <button class="nav-item" data-view="saved"><span class="nav-icon">♡</span><span>Saved</span></button>
           <button class="nav-item" data-view="messages"><span class="nav-icon">◌</span><span>Messages</span></button>
           <button class="nav-item" data-view="notifications"><span class="nav-icon">♢</span><span>Notifications</span></button>
           <button class="nav-item" data-view="admin"><span class="nav-icon">⚙</span><span>Admin</span></button>
-          <button class="nav-item" data-view="profile"><span class="nav-icon">◉</span><span>My Profile</span></button>
+          <button class="nav-item" data-view="profile"><span class="nav-icon">◉</span><span>My profile</span></button>
         </nav>
-
         <div class="sidebar-section">
           <p class="sidebar-label">COMMUNITIES</p>
           <button class="community active" data-topic="Career"><span class="community-dot career">⌁</span><span>Career & Skills</span></button>
@@ -42,13 +40,9 @@
           <button class="community" data-topic="Health"><span class="community-dot health">+</span><span>Health & Wellness</span></button>
           <button class="community" data-topic="Family"><span class="community-dot family">♥</span><span>Family</span></button>
         </div>
-
         <button class="sidebar-profile" id="openProfile">
-          <div class="avatar avatar-me">AK</div>
-          <div>
-            <strong>Anita Kapoor</strong>
-            <small>@anitak</small>
-          </div>
+          <div class="avatar avatar-me" id="sidebarAvatar">?</div>
+          <div><strong id="sidebarName">Guest</strong><small id="sidebarHandle">Sign in to join</small></div>
           <span class="profile-arrow">›</span>
         </button>
       </aside>
@@ -56,49 +50,21 @@
       <main class="main-content">
         <header class="topbar">
           <div class="mobile-brand">Saathi</div>
-          <label class="search-box">
-            <span>⌕</span>
-            <input id="searchInput" type="search" placeholder="People, posts, or topics..." />
-          </label>
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search posts, listings, people..." /></label>
           <div class="top-actions">
             <button class="icon-button theme-button" id="themeButton" aria-label="Change theme" title="Change theme">◐</button>
-            <button class="icon-button notification" aria-label="Notifications">♢<span class="notification-dot"></span></button>
             <button class="login-button" id="openAuthModal">Sign in</button>
             <button class="ask-button" id="openPostModal">Create Post</button>
           </div>
         </header>
 
         <section class="feed" id="feedView">
-          <div class="feed-heading">
-            <div>
-              <p class="eyebrow" id="feedEyebrow">COMMUNITY FEED</p>
-              <h1 id="feedTitle">Career & Skills</h1>
-            </div>
-            <button class="join-button" id="joinButton">Joined</button>
-          </div>
-
-          <div class="stories" id="stories">
-            <button class="story story-me" id="storyCreate">
-              <span class="story-avatar avatar avatar-me">AK<small>+</small></span>
-              <span>Your story</span>
-            </button>
-          </div>
-
-          <div class="composer" id="composer">
-            <div class="avatar avatar-me">AK</div>
-            <button class="composer-placeholder" id="composerButton">Share an update or ask the community...</button>
-            <button class="composer-add" id="composerImage" aria-label="Add image">＋</button>
-          </div>
-
-          <div class="feed-tabs" role="tablist">
-            <button class="feed-tab active" data-sort="popular">Popular</button>
-            <button class="feed-tab" data-sort="recent">Recent</button>
-            <button class="feed-tab" data-sort="unanswered">Questions</button>
-          </div>
-
+          <div class="feed-heading"><div><p class="eyebrow" id="feedEyebrow">COMMUNITY FEED</p><h1 id="feedTitle">Career & Skills</h1></div><button class="join-button" id="joinButton">Join</button></div>
+          <div class="stories" id="stories"></div>
+          <div class="composer"><div class="avatar avatar-me" id="composerAvatar">?</div><button class="composer-placeholder" id="composerButton">Share an update or ask the community...</button><button class="composer-add" id="composerImage" aria-label="Add photo">＋</button></div>
+          <div class="feed-tabs" role="tablist"><button class="feed-tab active" data-sort="popular">Popular</button><button class="feed-tab" data-sort="recent">Recent</button><button class="feed-tab" data-sort="unanswered">Questions</button></div>
           <div id="postsContainer" class="posts"></div>
         </section>
-
         <section class="view-panel" id="exploreView" hidden></section>
         <section class="view-panel" id="aiView" hidden></section>
         <section class="view-panel" id="profileView" hidden></section>
@@ -106,145 +72,74 @@
       </main>
 
       <aside class="rightbar">
-        <section class="right-card">
-          <div class="card-heading">
-            <h2>Suggested for you</h2>
-            <button id="viewPeople">View all</button>
-          </div>
-          <div id="suggestedPeople"></div>
-        </section>
-
-        <section class="right-card ai-card">
-          <div class="ai-card-icon">✦</div>
-          <div>
-            <h2>Ask Saathi AI</h2>
-            <p>Study, career, health, or life guidance—get a friendly starting point.</p>
-            <button id="openAiAssistant">Start a chat</button>
-          </div>
-        </section>
-
-        <section class="right-card about-card">
-          <h2 id="aboutTitle">About Career & Skills</h2>
-          <p id="aboutText">Learn, grow, and build a meaningful career with practical support.</p>
-          <div class="community-stats">
-            <div><strong id="memberCount">24.8K</strong><span>Members</span></div>
-            <div><strong id="postCount">1.2K</strong><span>Posts</span></div>
-          </div>
-        </section>
+        <section class="right-card"><div class="card-heading"><h2>People to follow</h2><button id="viewPeople">View all</button></div><div id="suggestedPeople"></div></section>
+        <section class="right-card ai-card"><div class="ai-card-icon">✧</div><div><h2>Saathi Guide</h2><p>Friendly first steps for study, career, wellbeing, and everyday questions.</p><button id="openAiAssistant">Start a chat</button></div></section>
+        <section class="right-card about-card"><h2 id="aboutTitle">Career & Skills</h2><p id="aboutText">Join the conversation and support one another.</p><div class="community-stats"><div><strong id="memberCount">—</strong><span>Members</span></div><div><strong id="postCount">0</strong><span>Posts</span></div></div></section>
       </aside>
     </div>
 
+    <div class="mobile-nav" aria-label="Mobile navigation">
+      <button data-view="home" aria-label="Community">⌂</button><button data-view="marketplace" aria-label="Marketplace">▦</button><button data-view="jobs" aria-label="Jobs">▤</button><button data-view="messages" aria-label="Messages">◌</button><button data-view="profile" aria-label="Profile">◉</button><button id="mobileMoreButton" aria-label="More sections" aria-controls="mobileMoreMenu" aria-expanded="false">•••</button>
+    </div>
+    <nav class="mobile-more-menu" id="mobileMoreMenu" aria-label="More sections" hidden>
+      <button data-view="property">Property</button><button data-view="contractors">Construction</button><button data-view="services">Services</button><button data-view="career">Career & Education</button><button data-view="explore">Explore people</button><button data-view="ai">Saathi Guide</button><button data-view="saved">Saved posts</button><button data-view="notifications">Notifications</button><button data-view="admin">Admin setup</button>
+    </nav>
+
     <div class="modal-backdrop" id="postModal" aria-hidden="true">
       <section class="modal" role="dialog" aria-modal="true" aria-labelledby="postModalTitle">
-        <div class="modal-header">
-          <div>
-            <p class="eyebrow">NEW POST</p>
-            <h2 id="postModalTitle">Share with the community</h2>
-          </div>
-
-          <div class="modal-backdrop" id="authModal" aria-hidden="true">
-            <section class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-              <div class="modal-header">
-                <div><p class="eyebrow">SAATHI ACCOUNT</p><h2 id="authTitle">Sign in with mobile number</h2></div>
-                <button class="icon-button" id="closeAuthModal" aria-label="Close">×</button>
-              </div>
-              <form id="authForm">
-                <label>Mobile number
-                  <input id="authPhone" type="tel" required placeholder="+91XXXXXXXXXX" />
-                </label>
-                <label id="otpLabel" hidden>OTP
-                  <input id="authOtp" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP" />
-                </label>
-                <label>Full name <span class="optional">(new account)</span>
-                  <input id="authName" maxlength="80" placeholder="Your name" />
-                </label>
-                <button type="submit" class="publish-button" id="authSubmit">Send OTP</button>
-                <p id="authStatus" class="auth-status"></p>
-              </form>
-            </section>
-          </div>
-
-          <div class="modal-backdrop" id="listingModal" aria-hidden="true">
-            <section class="modal" role="dialog" aria-modal="true" aria-labelledby="listingTitle">
-              <div class="modal-header">
-                <div><p class="eyebrow">NEW LISTING</p><h2 id="listingTitle">Create a listing</h2></div>
-                <button class="icon-button" id="closeListingModal" aria-label="Close">×</button>
-              </div>
-              <form id="listingForm">
-                <label>Category
-                  <select id="listingCategory" required>
-                    <option value="marketplace">Buy & Sell</option>
-                    <option value="jobs">Job</option>
-                    <option value="property">Property</option>
-                    <option value="contractors">Construction</option>
-                    <option value="services">Services</option>
-                    <option value="career">Course / Career</option>
-                  </select>
-                </label>
-                <label>Title <input id="listingTitleInput" maxlength="100" required /></label>
-                <label>Description <textarea id="listingDescription" rows="4" required></textarea></label>
-                <label>Price / Budget <input id="listingPrice" maxlength="40" placeholder="₹ or salary range" /></label>
-                <label>Location <input id="listingLocation" maxlength="100" required placeholder="City / Area" /></label>
-                <label>Photo URL <input id="listingImage" type="url" placeholder="https://..." /></label>
-                <label>Contact number <input id="listingPhone" type="tel" required /></label>
-                <button type="submit" class="publish-button">Publish listing</button>
-              </form>
-            </section>
-          </div>
-          <button class="icon-button" id="closePostModal" aria-label="Close">×</button>
-        </div>
+        <div class="modal-header"><div><p class="eyebrow">COMMUNITY</p><h2 id="postModalTitle">Create a post</h2></div><button class="icon-button" id="closePostModal" aria-label="Close">×</button></div>
         <form id="postForm">
-          <label>Post title
-            <input id="postTitle" maxlength="100" required placeholder="What is the update or question?" />
-          </label>
-          <label>Details
-            <textarea id="postBody" rows="5" required placeholder="Share details, experience, or ask a question..."></textarea>
-          </label>
-          <label>Topic
-            <select id="postTopic">
-              <option>Career</option>
-              <option>Study</option>
-              <option>Health</option>
-              <option>Family</option>
-              <option>Other</option>
-            </select>
-          </label>
-          <label>Photo URL <span class="optional">(optional)</span>
-            <input id="postImage" type="url" placeholder="https://example.com/photo.jpg" />
-          </label>
-          <div class="modal-actions">
-            <button type="button" class="cancel-button" id="cancelPost">Cancel</button>
-            <button type="submit" class="publish-button">Publish</button>
-          </div>
+          <label>Post title<input id="postTitle" maxlength="120" required /></label>
+          <label>Details<textarea id="postBody" rows="4" maxlength="5000" required></textarea></label>
+          <label>Community<select id="postTopic"><option>Career</option><option>Study</option><option>Health</option><option>Family</option><option>Other</option></select></label>
+          <label>Photo or video<input id="postMedia" type="file" accept="image/*,video/*" /></label>
+          <div class="modal-actions"><button type="button" class="cancel-button" id="cancelPost">Cancel</button><button type="submit" class="publish-button">Publish</button></div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="authModal" aria-hidden="true">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <div class="modal-header"><div><p class="eyebrow">SAATHI ACCOUNT</p><h2 id="authTitle">Sign in with mobile</h2></div><button class="icon-button" id="closeAuthModal" aria-label="Close">×</button></div>
+        <form id="authForm">
+          <label>Mobile number<input id="authPhone" type="tel" autocomplete="tel" required placeholder="+91XXXXXXXXXX" /></label>
+          <label id="otpLabel" hidden>OTP<input id="authOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" /></label>
+          <label id="authNameLabel">Your name <span class="optional">(for a new account)</span><input id="authName" maxlength="80" autocomplete="name" /></label>
+          <button type="submit" class="publish-button" id="authSubmit">Send OTP</button>
+          <p id="authStatus" class="auth-status" role="status"></p>
+          <div id="backendSetup" class="setup-notice" hidden><strong>Connect Supabase</strong><p>Enter your project URL and public anon key under Admin. Never use a service-role key here.</p><button type="button" class="cancel-button" id="openSetup">Open setup</button></div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="listingModal" aria-hidden="true">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="listingHeading">
+        <div class="modal-header"><div><p class="eyebrow">SAATHI MARKETPLACE</p><h2 id="listingHeading">Create a listing</h2></div><button class="icon-button" id="closeListingModal" aria-label="Close">×</button></div>
+        <form id="listingForm">
+          <label>Category<select id="listingCategory" required><option value="marketplace">Buy & Sell</option><option value="jobs">Job</option><option value="property">Property</option><option value="contractors">Construction</option><option value="services">Services</option><option value="career">Career & Education</option></select></label>
+          <label>Title<input id="listingTitleInput" maxlength="120" required /></label>
+          <label>Description<textarea id="listingDescription" rows="4" maxlength="5000" required></textarea></label>
+          <label>Price, budget, or salary range<input id="listingPrice" maxlength="100" /></label>
+          <label>Location<input id="listingLocation" maxlength="160" required /></label>
+          <label>Photos<input id="listingMedia" type="file" accept="image/*" multiple /></label>
+          <label>Contact number<input id="listingPhone" type="tel" required /></label>
+          <button type="submit" class="publish-button">Publish listing</button>
         </form>
       </section>
     </div>
 
     <div class="modal-backdrop" id="commentsModal" aria-hidden="true">
       <section class="modal comments-modal" role="dialog" aria-modal="true" aria-labelledby="commentsTitle">
-        <div class="modal-header">
-          <div><p class="eyebrow">DISCUSSION</p><h2 id="commentsTitle">Comments</h2></div>
-          <button class="icon-button" id="closeCommentsModal" aria-label="Close">×</button>
-        </div>
+        <div class="modal-header"><div><p class="eyebrow">DISCUSSION</p><h2 id="commentsTitle">Comments</h2></div><button class="icon-button" id="closeCommentsModal" aria-label="Close">×</button></div>
         <div id="commentsList" class="comments-list"></div>
-        <form id="commentForm" class="comment-form">
-          <div class="avatar avatar-me">AK</div>
-          <input id="commentInput" required maxlength="300" placeholder="Write a supportive comment..." />
-          <button type="submit" aria-label="Send comment">➤</button>
-        </form>
+        <form id="commentForm" class="comment-form"><div class="avatar avatar-me" id="commentAvatar">?</div><input id="commentInput" required maxlength="1000" placeholder="Write a comment..." /><button type="submit" aria-label="Send comment">➤</button></form>
       </section>
     </div>
 
+    <div class="story-viewer" id="storyViewer" hidden></div>
     <div class="theme-menu" id="themeMenu" aria-hidden="true">
-      <strong>Choose theme</strong>
-      <div class="theme-options">
-        <button data-theme="default"><span class="theme-swatch swatch-default"></span>Roots</button>
-        <button data-theme="ocean"><span class="theme-swatch swatch-ocean"></span>Ocean</button>
-        <button data-theme="sunset"><span class="theme-swatch swatch-sunset"></span>Sunset</button>
-        <button data-theme="dark"><span class="theme-swatch swatch-dark"></span>Night</button>
-      </div>
+      <strong>Choose theme</strong><div class="theme-options"><button data-theme="default">Roots</button><button data-theme="ocean">Ocean</button><button data-theme="sunset">Sunset</button><button data-theme="dark">Night</button></div>
     </div>
-
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="app.js"></script>
